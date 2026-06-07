@@ -1,0 +1,62 @@
+Q1 - Debugging Assignment Day 6
+Buggy Code
+# BUG 1 - RUNTIME ERROR
+# Type: RuntimeError (ZeroDivisionError)
+marks = [80, 75, 90, 85, 70]
+total = sum(marks)
+average = total / 0 # Bug introduced
+print("Average:", average)
+# BUG 2 - LOGICAL ERROR
+highest = min(marks) # Wrong function used
+print("Highest Marks:", highest)
+Fixed Code
+# FIXED VERSION
+marks = [80, 75, 90, 85, 70]
+total = sum(marks)
+average = total / len(marks)
+highest = max(marks)
+lowest = min(marks)
+print("Total Marks:", total)
+print("Average Marks:", average)
+print("Highest Marks:", highest)
+print("Lowest Marks:", lowest)
+Program Output
+Total Marks: 400
+Average Marks: 80.0
+Highest Marks: 90
+Lowest Marks: 70
+
+Q2 - Expense Tracker CLI Project
+Project Structure
+expense-tracker/
+■■■ src/
+■ ■■■ expense_tracker.py
+■■■ data/
+■ ■■■ expenses.json
+■■■ screenshots/
+■■■ README.md
+■■■ .gitignore
+Python Code
+import json
+FILE = "expenses.json"
+def load_expenses():
+ try:
+ with open(FILE, "r") as f:
+ return json.load(f)
+ except:
+ return []
+def save_expenses(data):
+ with open(FILE, "w") as f:
+ json.dump(data, f)
+expenses = load_expenses()
+# Add Expense
+expenses.append({"item":"Food","amount":250})
+save_expenses(expenses)
+# View Expenses
+for e in expenses:
+ print(e)
+# Total Spending
+total = sum(x["amount"] for x in expenses)
+print("Total:", total)
+Sample Output
+{'item': 'Food', 'amount
